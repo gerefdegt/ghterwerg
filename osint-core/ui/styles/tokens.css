@@ -1,0 +1,1064 @@
+/* ============================================================
+   OSINT Graph Studio — Design Tokens (v3, full)
+   Единый источник истины. Меняется только этот файл.
+   Секции:
+     1. BASE       — не зависят от темы (шрифты, размеры, движение)
+     2. SEMANTIC   — базовая палитра, 6 тем
+     3. GRAPH      — цвета графа (узлы, связи, холст), 6 тем
+     4. ACCENTS    — 5 акцентов
+     5. DERIVED    — производные от --accent
+     6. COMPONENTS — алиасы всех компонентов (тема-независимые)
+     7. LEGACY     — обратная совместимость со старыми именами
+   ============================================================ */
+
+/* ============================================================
+   1. BASE — не зависят от темы
+   ============================================================ */
+:root {
+  /* Шрифты */
+  --font-family:
+    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-family-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --font-xs: 12px;
+  --font-sm: 13px;
+  --font-base: 14px;
+  --font-md: 16px;
+  --font-lg: 20px;
+  --font-xl: 24px;
+
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  --line-tight: 1.3;
+  --line-normal: 1.5;
+  --line-loose: 1.7;
+
+  /* Отступы */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* Радиусы */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Движение */
+  --ease: cubic-bezier(0.32, 0.72, 0.24, 1);
+  --duration-fast: 120ms;
+  --duration-base: 180ms;
+  --duration-slow: 260ms;
+
+  /* z-index */
+  --z-floating-toolbar: 30;
+  --z-layout-panel: 40;
+  --z-side-panel: 260;
+  --z-modal: 300;
+  --z-viewer: 400;
+  --z-settings: 500;
+  --z-tooltip: 999999;
+
+  /* Универсальные тени */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.18);
+  --shadow-xl: 0 20px 44px rgba(0, 0, 0, 0.35);
+
+  /* Тени узлов графа */
+  --shadow-node: 0 6px 16px rgba(0, 0, 0, 0.5);
+  --shadow-node-hover: 0 10px 22px rgba(0, 0, 0, 0.55);
+  --shadow-node-selected: 0 10px 26px rgba(0, 0, 0, 0.6);
+
+  /* Windows-стандарт для кнопки close окна */
+  --win-close-hover: #e81123;
+}
+
+/* ============================================================
+   2. SEMANTIC — базовая палитра, 6 тем
+   ============================================================ */
+
+/* --- Dark (базовая) --- */
+[data-theme="dark"] {
+  --bg-primary: #0b0f14;
+  --bg-secondary: #111821;
+  --bg-tertiary: #1a2330;
+  --bg-elevated: #131720;
+  --bg-sunken: #070a0e;
+
+  --border: #1f2a37;
+  --border-strong: #2a394c;
+  --border-subtle: rgba(255, 255, 255, 0.05);
+
+  --text-primary: #e7ecf3;
+  --text-secondary: #a7b4c8;
+  --text-muted: #70809a;
+  --text-disabled: #4a5568;
+  --text-inverse: #0b0f14;
+
+  --success: #27c28a;
+  --warning: #e4b15d;
+  --danger: #e26d6d;
+  --info: #6f8bff;
+
+  --hover-bg: rgba(255, 255, 255, 0.06);
+  --active-bg: #1a2330;
+  --selection-bg: rgba(111, 139, 255, 0.28);
+
+  --overlay: rgba(4, 6, 10, 0.72);
+  --overlay-strong: rgba(4, 6, 10, 0.85);
+
+  --tooltip-bg: #131720;
+  --tooltip-border: #2a394c;
+  --tooltip-text: #e7ecf3;
+
+  --scrollbar-track: #0b0f14;
+  --scrollbar-thumb: #2a394c;
+  --scrollbar-thumb-hover: #3a4c60;
+
+  --focus-ring: 0 0 0 2px rgba(111, 139, 255, 0.5);
+  --focus-ring-tight: 0 0 0 1px rgba(111, 139, 255, 0.7);
+}
+
+/* --- Light --- */
+[data-theme="light"] {
+  --bg-primary: #f5f7fb;
+  --bg-secondary: #eef2f8;
+  --bg-tertiary: #e3e9f2;
+  --bg-elevated: #ffffff;
+  --bg-sunken: #e9eef5;
+
+  --border: #d5dde8;
+  --border-strong: #b9c5d6;
+  --border-subtle: rgba(27, 36, 48, 0.06);
+
+  --text-primary: #1b2430;
+  --text-secondary: #46566b;
+  --text-muted: #72839b;
+  --text-disabled: #8794a7;
+  --text-inverse: #ffffff;
+
+  --success: #1eae7c;
+  --warning: #c58c2f;
+  --danger: #cb5656;
+  --info: #4c6fff;
+
+  --hover-bg: rgba(27, 36, 48, 0.06);
+  --active-bg: #e3e9f2;
+  --selection-bg: rgba(109, 140, 255, 0.2);
+
+  --overlay: rgba(20, 28, 40, 0.45);
+  --overlay-strong: rgba(20, 28, 40, 0.65);
+
+  --tooltip-bg: #1b2430;
+  --tooltip-border: #2a394c;
+  --tooltip-text: #e7ecf3;
+
+  --scrollbar-track: #f5f7fb;
+  --scrollbar-thumb: #cbd5e1;
+  --scrollbar-thumb-hover: #94a3b8;
+
+  --focus-ring: 0 0 0 2px rgba(109, 140, 255, 0.55);
+  --focus-ring-tight: 0 0 0 1px rgba(109, 140, 255, 0.7);
+}
+
+/* --- White --- */
+[data-theme="white"] {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f7f9fc;
+  --bg-tertiary: #eef2f7;
+  --bg-elevated: #ffffff;
+  --bg-sunken: #f1f4f9;
+
+  --border: #e4e8f0;
+  --border-strong: #ced6e3;
+  --border-subtle: rgba(12, 18, 28, 0.05);
+
+  --text-primary: #161f2a;
+  --text-secondary: #4a586c;
+  --text-muted: #75839a;
+  --text-disabled: #a0aec0;
+  --text-inverse: #ffffff;
+
+  --success: #1fa774;
+  --warning: #c78630;
+  --danger: #cf5e5e;
+  --info: #4c6fff;
+
+  --hover-bg: rgba(12, 18, 28, 0.04);
+  --active-bg: #eef2f7;
+  --selection-bg: rgba(108, 134, 255, 0.18);
+
+  --overlay: rgba(20, 28, 40, 0.4);
+  --overlay-strong: rgba(20, 28, 40, 0.6);
+
+  --tooltip-bg: #161f2a;
+  --tooltip-border: #2a394c;
+  --tooltip-text: #e7ecf3;
+
+  --scrollbar-track: #f7f9fc;
+  --scrollbar-thumb: #cbd5e1;
+  --scrollbar-thumb-hover: #94a3b8;
+
+  --focus-ring: 0 0 0 2px rgba(108, 134, 255, 0.55);
+  --focus-ring-tight: 0 0 0 1px rgba(108, 134, 255, 0.7);
+}
+
+/* --- Violet (тёмная) --- */
+[data-theme="violet"] {
+  --bg-primary: #120f1a;
+  --bg-secondary: #1a1526;
+  --bg-tertiary: #251d34;
+  --bg-elevated: #1f1830;
+  --bg-sunken: #0c0913;
+
+  --border: #312a42;
+  --border-strong: #453c5a;
+  --border-subtle: rgba(255, 255, 255, 0.05);
+
+  --text-primary: #f1ecff;
+  --text-secondary: #c9c0e9;
+  --text-muted: #8d82b3;
+  --text-disabled: #756b92;
+  --text-inverse: #120f1a;
+
+  --success: #34c28a;
+  --warning: #d4a964;
+  --danger: #d66e72;
+  --info: #a78bfa;
+
+  --hover-bg: rgba(255, 255, 255, 0.05);
+  --active-bg: #251d34;
+  --selection-bg: rgba(179, 154, 251, 0.22);
+
+  --overlay: rgba(8, 5, 15, 0.75);
+  --overlay-strong: rgba(8, 5, 15, 0.88);
+
+  --tooltip-bg: #1a1526;
+  --tooltip-border: #453c5a;
+  --tooltip-text: #f1ecff;
+
+  --scrollbar-track: #120f1a;
+  --scrollbar-thumb: #453c5a;
+  --scrollbar-thumb-hover: #5b4e75;
+
+  --focus-ring: 0 0 0 2px rgba(179, 154, 251, 0.5);
+  --focus-ring-tight: 0 0 0 1px rgba(179, 154, 251, 0.7);
+}
+
+/* --- Graphite --- */
+[data-theme="graphite"] {
+  --bg-primary: #10151c;
+  --bg-secondary: #151c26;
+  --bg-tertiary: #1d2836;
+  --bg-elevated: #18202b;
+  --bg-sunken: #0a0e14;
+
+  --border: #2b3644;
+  --border-strong: #3a4c60;
+  --border-subtle: rgba(255, 255, 255, 0.05);
+
+  --text-primary: #edf3f8;
+  --text-secondary: #b3c0cf;
+  --text-muted: #7b8ea6;
+  --text-disabled: #718197;
+  --text-inverse: #10151c;
+
+  --success: #39b98a;
+  --warning: #cf9b42;
+  --danger: #d76c6c;
+  --info: #7a8faf;
+
+  --hover-bg: rgba(255, 255, 255, 0.05);
+  --active-bg: #1d2836;
+  --selection-bg: rgba(154, 174, 201, 0.22);
+
+  --overlay: rgba(5, 8, 12, 0.75);
+  --overlay-strong: rgba(5, 8, 12, 0.88);
+
+  --tooltip-bg: #151c26;
+  --tooltip-border: #3a4c60;
+  --tooltip-text: #edf3f8;
+
+  --scrollbar-track: #10151c;
+  --scrollbar-thumb: #3a4c60;
+  --scrollbar-thumb-hover: #50677f;
+
+  --focus-ring: 0 0 0 2px rgba(154, 174, 201, 0.5);
+  --focus-ring-tight: 0 0 0 1px rgba(154, 174, 201, 0.7);
+}
+
+/* --- Navy --- */
+[data-theme="navy"] {
+  --bg-primary: #0a1220;
+  --bg-secondary: #101b2b;
+  --bg-tertiary: #18314c;
+  --bg-elevated: #14243a;
+  --bg-sunken: #050a15;
+
+  --border: #264a6f;
+  --border-strong: #32618a;
+  --border-subtle: rgba(255, 255, 255, 0.05);
+
+  --text-primary: #eaf3ff;
+  --text-secondary: #b9cbdf;
+  --text-muted: #7c93af;
+  --text-disabled: #7088a3;
+  --text-inverse: #0a1220;
+
+  --success: #39b798;
+  --warning: #d8a14a;
+  --danger: #d66b6b;
+  --info: #5b8ecd;
+
+  --hover-bg: rgba(255, 255, 255, 0.05);
+  --active-bg: #18314c;
+  --selection-bg: rgba(125, 167, 216, 0.22);
+
+  --overlay: rgba(4, 8, 18, 0.75);
+  --overlay-strong: rgba(4, 8, 18, 0.88);
+
+  --tooltip-bg: #101b2b;
+  --tooltip-border: #32618a;
+  --tooltip-text: #eaf3ff;
+
+  --scrollbar-track: #0a1220;
+  --scrollbar-thumb: #32618a;
+  --scrollbar-thumb-hover: #4278a8;
+
+  --focus-ring: 0 0 0 2px rgba(125, 167, 216, 0.5);
+  --focus-ring-tight: 0 0 0 1px rgba(125, 167, 216, 0.7);
+}
+
+/* ============================================================
+   3. GRAPH — цвета графа (узлы, связи, холст)
+   ============================================================ */
+
+/* --- Dark --- */
+[data-theme="dark"] {
+  --graph-bg: #0b0f14;
+  --graph-grid-line: rgba(255, 255, 255, 0.026);
+  --graph-grid-line-strong: rgba(255, 255, 255, 0.06);
+  --graph-grid-dots: rgba(255, 255, 255, 0.06);
+  --graph-fade: rgba(10, 12, 16, 0.55);
+
+  --node-bg: #0e1219;
+  --node-icon: #a7b4c8;
+  --node-label-bg: #0f131b;
+  --node-label-text: #dbe2ef;
+  --node-label-border: rgba(255, 255, 255, 0.05);
+  --node-label-placeholder: #5c6579;
+  --node-ring-shadow: 0 0 0 3px rgba(10, 12, 16, 0.9);
+
+  --edge-default: rgba(180, 192, 214, 0.42);
+  --edge-default-hover: rgba(220, 228, 244, 0.92);
+  --edge-confirmed: rgba(52, 211, 153, 0.9);
+  --edge-questioned: rgba(245, 181, 69, 0.9);
+  --edge-label-text: #c8d0e2;
+  --edge-label-stroke: #0a0c10;
+  --edge-label-bg: rgba(15, 19, 27, 0.88);
+  --edge-temp: rgba(255, 255, 255, 0.7);
+
+  --metadata-edge: #2ecc71;
+  --metadata-location-bg: #10264a;
+  --metadata-location-border: #ffffff;
+  --metadata-location-text: #ffffff;
+  --metadata-label-bg: rgba(15, 19, 27, 0.88);
+  --metadata-label-text: #ffffff;
+  --metadata-map-btn-bg: #172235;
+  --metadata-map-btn-border: rgba(255, 255, 255, 0.8);
+  --metadata-map-btn-text: #ffffff;
+  --metadata-map-btn-shadow: 0 2px 7px rgba(0, 0, 0, 0.55);
+
+  --empty-mark-border: rgba(255, 255, 255, 0.08);
+  --empty-mark-bg: rgba(255, 255, 255, 0.006);
+  --empty-mark-icon: #3d465c;
+  --empty-text: #525c76;
+  --empty-subtitle: #3f4658;
+
+  --user-tag-bg: rgba(107, 140, 255, 0.1);
+  --user-tag-border: rgba(139, 164, 255, 0.22);
+  --user-tag-text: #aebce0;
+
+  --search-highlight: #f5b545;
+  --search-glow: rgba(245, 181, 69, 0.4);
+}
+
+/* --- Light --- */
+[data-theme="light"] {
+  --graph-bg: #f5f7fb;
+  --graph-grid-line: rgba(27, 36, 48, 0.05);
+  --graph-grid-line-strong: rgba(27, 36, 48, 0.1);
+  --graph-grid-dots: rgba(27, 36, 48, 0.08);
+  --graph-fade: rgba(245, 247, 251, 0.55);
+
+  --node-bg: #ffffff;
+  --node-icon: #475569;
+  --node-label-bg: #f8fafc;
+  --node-label-text: #1b2430;
+  --node-label-border: rgba(27, 36, 48, 0.08);
+  --node-label-placeholder: #94a3b8;
+  --node-ring-shadow: 0 0 0 3px rgba(245, 247, 251, 0.9);
+
+  --edge-default: rgba(100, 116, 139, 0.5);
+  --edge-default-hover: rgba(51, 65, 85, 0.9);
+  --edge-confirmed: rgba(30, 174, 124, 0.9);
+  --edge-questioned: rgba(197, 140, 47, 0.9);
+  --edge-label-text: #46566b;
+  --edge-label-stroke: #f5f7fb;
+  --edge-label-bg: rgba(255, 255, 255, 0.96);
+  --edge-temp: rgba(51, 65, 85, 0.7);
+
+  --metadata-edge: #10b981;
+  --metadata-location-bg: #2563eb;
+  --metadata-location-border: #ffffff;
+  --metadata-location-text: #ffffff;
+  --metadata-label-bg: rgba(255, 255, 255, 0.95);
+  --metadata-label-text: #161f2a;
+  --metadata-map-btn-bg: #2563eb;
+  --metadata-map-btn-border: rgba(255, 255, 255, 0.9);
+  --metadata-map-btn-text: #ffffff;
+  --metadata-map-btn-shadow: 0 2px 7px rgba(0, 0, 0, 0.55);
+
+  --empty-mark-border: rgba(27, 36, 48, 0.1);
+  --empty-mark-bg: rgba(27, 36, 48, 0.02);
+  --empty-mark-icon: #94a3b8;
+  --empty-text: #64748b;
+  --empty-subtitle: #94a3b8;
+
+  --user-tag-bg: rgba(76, 111, 255, 0.1);
+  --user-tag-border: rgba(76, 111, 255, 0.25);
+  --user-tag-text: #3e5bc7;
+
+  --search-highlight: #d97706;
+  --search-glow: rgba(217, 119, 6, 0.35);
+}
+
+/* --- White --- */
+[data-theme="white"] {
+  --graph-bg: #fafbfd;
+  --graph-grid-line: rgba(20, 30, 40, 0.04);
+  --graph-grid-line-strong: rgba(20, 30, 40, 0.08);
+  --graph-grid-dots: rgba(20, 30, 40, 0.06);
+  --graph-fade: rgba(255, 255, 255, 0.55);
+
+  --node-bg: #ffffff;
+  --node-icon: #475569;
+  --node-label-bg: #f1f4f9;
+  --node-label-text: #161f2a;
+  --node-label-border: rgba(12, 18, 28, 0.08);
+  --node-label-placeholder: #94a3b8;
+  --node-ring-shadow: 0 0 0 3px rgba(255, 255, 255, 0.95);
+
+  --edge-default: rgba(100, 116, 139, 0.45);
+  --edge-default-hover: rgba(51, 65, 85, 0.9);
+  --edge-confirmed: rgba(31, 167, 116, 0.9);
+  --edge-questioned: rgba(199, 134, 48, 0.9);
+  --edge-label-text: #475569;
+  --edge-label-stroke: #ffffff;
+  --edge-label-bg: rgba(240, 244, 250, 0.95);
+  --edge-temp: rgba(51, 65, 85, 0.65);
+
+  --metadata-edge: #10b981;
+  --metadata-location-bg: #2563eb;
+  --metadata-location-border: #ffffff;
+  --metadata-location-text: #ffffff;
+  --metadata-label-bg: rgba(240, 244, 250, 0.95);
+  --metadata-label-text: #161f2a;
+  --metadata-map-btn-bg: #2563eb;
+  --metadata-map-btn-border: rgba(255, 255, 255, 0.9);
+  --metadata-map-btn-text: #ffffff;
+  --metadata-map-btn-shadow: 0 2px 7px rgba(0, 0, 0, 0.55);
+
+  --empty-mark-border: rgba(12, 18, 28, 0.1);
+  --empty-mark-bg: rgba(12, 18, 28, 0.02);
+  --empty-mark-icon: #94a3b8;
+  --empty-text: #64748b;
+  --empty-subtitle: #94a3b8;
+
+  --user-tag-bg: rgba(76, 111, 255, 0.1);
+  --user-tag-border: rgba(76, 111, 255, 0.25);
+  --user-tag-text: #3e5bc7;
+
+  --search-highlight: #d97706;
+  --search-glow: rgba(217, 119, 6, 0.35);
+}
+
+/* --- Violet --- */
+[data-theme="violet"] {
+  --graph-bg: #120f1a;
+  --graph-grid-line: rgba(255, 255, 255, 0.03);
+  --graph-grid-line-strong: rgba(255, 255, 255, 0.07);
+  --graph-grid-dots: rgba(255, 255, 255, 0.06);
+  --graph-fade: rgba(18, 15, 26, 0.55);
+
+  --node-bg: #1a1526;
+  --node-icon: #c9c0e9;
+  --node-label-bg: #1f1830;
+  --node-label-text: #f1ecff;
+  --node-label-border: rgba(255, 255, 255, 0.06);
+  --node-label-placeholder: #8d82b3;
+  --node-ring-shadow: 0 0 0 3px rgba(18, 15, 26, 0.9);
+
+  --edge-default: rgba(201, 192, 233, 0.42);
+  --edge-default-hover: rgba(201, 192, 233, 0.92);
+  --edge-confirmed: rgba(52, 194, 138, 0.9);
+  --edge-questioned: rgba(212, 169, 100, 0.9);
+  --edge-label-text: #c9c0e9;
+  --edge-label-stroke: #120f1a;
+  --edge-label-bg: rgba(18, 15, 26, 0.9);
+  --edge-temp: rgba(201, 192, 233, 0.7);
+
+  --metadata-edge: #2ecc71;
+  --metadata-location-bg: #2e1f5a;
+  --metadata-location-border: #ffffff;
+  --metadata-location-text: #ffffff;
+  --metadata-label-bg: rgba(18, 15, 26, 0.9);
+  --metadata-label-text: #ffffff;
+  --metadata-map-btn-bg: #2e1f5a;
+  --metadata-map-btn-border: rgba(255, 255, 255, 0.8);
+  --metadata-map-btn-text: #ffffff;
+  --metadata-map-btn-shadow: 0 2px 7px rgba(0, 0, 0, 0.55);
+
+  --empty-mark-border: rgba(255, 255, 255, 0.08);
+  --empty-mark-bg: rgba(255, 255, 255, 0.006);
+  --empty-mark-icon: #6b5f8a;
+  --empty-text: #8d82b3;
+  --empty-subtitle: #6b5f8a;
+
+  --user-tag-bg: rgba(179, 154, 251, 0.1);
+  --user-tag-border: rgba(179, 154, 251, 0.25);
+  --user-tag-text: #c9c0e9;
+
+  --search-highlight: #d4a964;
+  --search-glow: rgba(212, 169, 100, 0.4);
+}
+
+/* --- Graphite --- */
+[data-theme="graphite"] {
+  --graph-bg: #10151c;
+  --graph-grid-line: rgba(255, 255, 255, 0.03);
+  --graph-grid-line-strong: rgba(255, 255, 255, 0.07);
+  --graph-grid-dots: rgba(255, 255, 255, 0.06);
+  --graph-fade: rgba(16, 21, 28, 0.55);
+
+  --node-bg: #151c26;
+  --node-icon: #b3c0cf;
+  --node-label-bg: #18202b;
+  --node-label-text: #edf3f8;
+  --node-label-border: rgba(255, 255, 255, 0.06);
+  --node-label-placeholder: #7b8ea6;
+  --node-ring-shadow: 0 0 0 3px rgba(16, 21, 28, 0.9);
+
+  --edge-default: rgba(179, 192, 207, 0.42);
+  --edge-default-hover: rgba(179, 192, 207, 0.92);
+  --edge-confirmed: rgba(57, 185, 138, 0.9);
+  --edge-questioned: rgba(207, 155, 66, 0.9);
+  --edge-label-text: #b3c0cf;
+  --edge-label-stroke: #10151c;
+  --edge-label-bg: rgba(16, 21, 28, 0.9);
+  --edge-temp: rgba(179, 192, 207, 0.7);
+
+  --metadata-edge: #2ecc71;
+  --metadata-location-bg: #1e3a5f;
+  --metadata-location-border: #ffffff;
+  --metadata-location-text: #ffffff;
+  --metadata-label-bg: rgba(16, 21, 28, 0.9);
+  --metadata-label-text: #ffffff;
+  --metadata-map-btn-bg: #1e3a5f;
+  --metadata-map-btn-border: rgba(255, 255, 255, 0.8);
+  --metadata-map-btn-text: #ffffff;
+  --metadata-map-btn-shadow: 0 2px 7px rgba(0, 0, 0, 0.55);
+
+  --empty-mark-border: rgba(255, 255, 255, 0.08);
+  --empty-mark-bg: rgba(255, 255, 255, 0.006);
+  --empty-mark-icon: #4f5f73;
+  --empty-text: #7b8ea6;
+  --empty-subtitle: #4f5f73;
+
+  --user-tag-bg: rgba(154, 174, 201, 0.1);
+  --user-tag-border: rgba(154, 174, 201, 0.25);
+  --user-tag-text: #b3c0cf;
+
+  --search-highlight: #cf9b42;
+  --search-glow: rgba(207, 155, 66, 0.4);
+}
+
+/* --- Navy --- */
+[data-theme="navy"] {
+  --graph-bg: #0a1220;
+  --graph-grid-line: rgba(255, 255, 255, 0.03);
+  --graph-grid-line-strong: rgba(255, 255, 255, 0.07);
+  --graph-grid-dots: rgba(255, 255, 255, 0.06);
+  --graph-fade: rgba(10, 18, 32, 0.55);
+
+  --node-bg: #101b2b;
+  --node-icon: #b9cbdf;
+  --node-label-bg: #14243a;
+  --node-label-text: #eaf3ff;
+  --node-label-border: rgba(255, 255, 255, 0.06);
+  --node-label-placeholder: #7c93af;
+  --node-ring-shadow: 0 0 0 3px rgba(10, 18, 32, 0.9);
+
+  --edge-default: rgba(185, 203, 223, 0.42);
+  --edge-default-hover: rgba(185, 203, 223, 0.92);
+  --edge-confirmed: rgba(57, 183, 152, 0.9);
+  --edge-questioned: rgba(216, 161, 74, 0.9);
+  --edge-label-text: #b9cbdf;
+  --edge-label-stroke: #0a1220;
+  --edge-label-bg: rgba(10, 18, 32, 0.9);
+  --edge-temp: rgba(185, 203, 223, 0.7);
+
+  --metadata-edge: #2ecc71;
+  --metadata-location-bg: #1e4d7a;
+  --metadata-location-border: #ffffff;
+  --metadata-location-text: #ffffff;
+  --metadata-label-bg: rgba(10, 18, 32, 0.9);
+  --metadata-label-text: #ffffff;
+  --metadata-map-btn-bg: #1e4d7a;
+  --metadata-map-btn-border: rgba(255, 255, 255, 0.8);
+  --metadata-map-btn-text: #ffffff;
+  --metadata-map-btn-shadow: 0 2px 7px rgba(0, 0, 0, 0.55);
+
+  --empty-mark-border: rgba(255, 255, 255, 0.08);
+  --empty-mark-bg: rgba(255, 255, 255, 0.006);
+  --empty-mark-icon: #4f6a8a;
+  --empty-text: #7c93af;
+  --empty-subtitle: #4f6a8a;
+
+  --user-tag-bg: rgba(125, 167, 216, 0.1);
+  --user-tag-border: rgba(125, 167, 216, 0.25);
+  --user-tag-text: #b9cbdf;
+
+  --search-highlight: #d8a14a;
+  --search-glow: rgba(216, 161, 74, 0.4);
+}
+
+/* ============================================================
+   4. ACCENTS
+   ============================================================ */
+[data-accent="blue"] {
+  --accent: #6f8bff;
+  --accent-hover: #5b78f6;
+}
+[data-accent="violet"] {
+  --accent: #a78bfa;
+  --accent-hover: #9575e8;
+}
+[data-accent="green"] {
+  --accent: #34b58a;
+  --accent-hover: #2a9e76;
+}
+[data-accent="orange"] {
+  --accent: #e4a15d;
+  --accent-hover: #c98a46;
+}
+[data-accent="red"] {
+  --accent: #e26d6d;
+  --accent-hover: #c85b5b;
+}
+
+/* ============================================================
+   5. DERIVED — производные от --accent
+   ============================================================ */
+:root {
+  --accent-tint-soft: color-mix(in srgb, var(--accent) 8%, transparent);
+  --accent-tint: color-mix(in srgb, var(--accent) 16%, transparent);
+  --accent-tint-strong: color-mix(in srgb, var(--accent) 28%, transparent);
+  --accent-border: color-mix(in srgb, var(--accent) 40%, transparent);
+  --accent-glow: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+/* ============================================================
+   6. COMPONENTS — алиасы компонентов (тема-независимые)
+   ============================================================ */
+:root {
+  /* === Menubar === */
+  --menubar-bg: var(--bg-secondary);
+  --menubar-border: var(--border);
+  --menubar-text: var(--text-secondary);
+  --menubar-text-hover: var(--text-primary);
+  --menubar-hover: var(--hover-bg);
+  --menubar-active: var(--active-bg);
+  --menubar-close-hover: var(--win-close-hover);
+
+  /* === Dropdown === */
+  --dd-bg: var(--bg-secondary);
+  --dd-border: var(--border-strong);
+  --dd-text: var(--text-secondary);
+  --dd-text-hover: var(--text-primary);
+  --dd-hover: var(--hover-bg);
+  --dd-sep: var(--border);
+  --dd-kbd: var(--text-muted);
+  --dd-shadow: var(--shadow-md);
+
+  /* === Tabs === */
+  --tabsbar-bg: var(--bg-primary);
+  --tabsbar-border: var(--border);
+  --tab-text: var(--text-muted);
+  --tab-text-hover: var(--text-secondary);
+  --tab-text-active: var(--text-primary);
+  --tab-bg-hover: var(--hover-bg);
+  --tab-bg-active: var(--bg-tertiary);
+  --tab-border-active: var(--border);
+  --tab-icon: var(--text-muted);
+  --tab-icon-active: var(--accent);
+  --tab-close-text: var(--text-muted);
+  --tab-close-hover-bg: var(--hover-bg);
+  --tab-close-hover-text: var(--text-primary);
+  --tab-dirty: var(--warning);
+  --tab-dirty-glow: color-mix(in srgb, var(--warning) 50%, transparent);
+
+  /* === Sidebar === */
+  --sidebar-bg: var(--bg-secondary);
+  --sidebar-border: var(--border);
+  --sidebar-title: var(--text-muted);
+  --sidebar-count-bg: var(--bg-tertiary);
+  --sidebar-count-text: var(--text-muted);
+  --sidebar-count-border: var(--border);
+  --sidebar-collapse-text: var(--text-muted);
+  --sidebar-collapse-hover-bg: var(--hover-bg);
+  --sidebar-collapse-hover-text: var(--text-primary);
+  --sidebar-collapse-hover-border: var(--border);
+
+  --sidebar-search-bg: var(--bg-tertiary);
+  --sidebar-search-border: var(--border);
+  --sidebar-search-text: var(--text-primary);
+  --sidebar-search-placeholder: var(--text-muted);
+  --sidebar-search-focus-border: var(--accent-border);
+  --sidebar-search-focus-bg: var(--accent-tint-soft);
+  --sidebar-search-icon: var(--text-muted);
+
+  --sidebar-cat-hover: var(--hover-bg);
+  --sidebar-cat-text: var(--text-secondary);
+  --sidebar-cat-text-hover: var(--text-primary);
+  --sidebar-cat-arrow: var(--text-muted);
+  --sidebar-cat-icon-bg: var(--accent-tint-soft);
+  --sidebar-cat-icon-text: var(--accent);
+  --sidebar-cat-count-bg: var(--bg-tertiary);
+  --sidebar-cat-count-text: var(--text-muted);
+
+  --sidebar-item-hover: var(--hover-bg);
+  --sidebar-item-active: var(--hover-bg);
+  --sidebar-item-title: var(--text-primary);
+  --sidebar-item-subtitle: var(--text-muted);
+  --sidebar-item-line: var(--border);
+
+  --sidebar-foot-border: var(--border);
+  --sidebar-foot-text: var(--text-muted);
+  --sidebar-foot-kbd-bg: var(--bg-tertiary);
+  --sidebar-foot-kbd-border: var(--border);
+  --sidebar-foot-kbd-text: var(--text-secondary);
+
+  /* === Resizer === */
+  --resizer-hover: var(--accent);
+
+  /* === Canvas (обёртка) === */
+  --canvas-bg: var(--graph-bg);
+  --canvas-cursor: default;
+  --canvas-cursor-pan: grabbing;
+  --canvas-cursor-link: crosshair;
+
+  /* === Status bar === */
+  --status-bg: color-mix(in srgb, var(--bg-secondary) 86%, transparent);
+  --status-border: var(--border);
+  --status-text: var(--text-muted);
+  --status-value: var(--text-primary);
+  --status-dot-nodes: var(--accent);
+  --status-dot-edges: var(--text-muted);
+  --status-dot-confirmed: var(--success);
+  --status-dot-question: var(--warning);
+  --status-shadow: var(--shadow-lg);
+
+  /* === Databar === */
+  --db-bg: var(--bg-secondary);
+  --db-border: var(--border-strong);
+  --db-type-text: var(--accent);
+  --db-input-text: var(--text-primary);
+  --db-input-placeholder: var(--text-muted);
+  --db-hint-bg: var(--bg-tertiary);
+  --db-hint-text: var(--text-muted);
+  --db-hint-border: var(--border);
+  --db-close-text: var(--text-muted);
+  --db-close-hover-bg: var(--hover-bg);
+  --db-close-hover-text: var(--text-primary);
+  --db-shadow: var(--shadow-xl);
+
+  --db-use-filename-text: var(--text-muted);
+  --db-use-filename-hover-bg: var(--hover-bg);
+  --db-use-filename-hover-text: var(--accent);
+  --db-use-filename-hover-border: var(--border);
+
+  /* === Context menu (связь, ПКМ) === */
+  --ctx-bg: var(--bg-secondary);
+  --ctx-border: var(--border-strong);
+  --ctx-text: var(--text-secondary);
+  --ctx-text-hover: var(--text-primary);
+  --ctx-hover: var(--hover-bg);
+  --ctx-active: var(--hover-bg);
+  --ctx-title: var(--text-muted);
+  --ctx-sep: var(--border);
+  --ctx-kbd: var(--text-muted);
+  --ctx-dot-default: var(--text-muted);
+  --ctx-shadow: var(--shadow-xl);
+
+  /* === Floating tools === */
+  --float-bg: color-mix(in srgb, var(--bg-secondary) 94%, transparent);
+  --float-border: var(--border-strong);
+  --float-text: var(--text-secondary);
+  --float-text-hover: var(--text-primary);
+  --float-hover: var(--hover-bg);
+  --float-sep: var(--border);
+  --float-danger-hover: var(--danger);
+  --float-danger-bg: color-mix(in srgb, var(--danger) 12%, transparent);
+  --float-shadow: var(--shadow-xl);
+
+  /* === Metadata status === */
+  --metadata-status-bg: color-mix(
+    in srgb,
+    var(--bg-secondary) 96%,
+    transparent
+  );
+  --metadata-status-border: var(--border-strong);
+  --metadata-status-text: var(--text-primary);
+  --metadata-status-error-border: color-mix(
+    in srgb,
+    var(--danger) 55%,
+    transparent
+  );
+  --metadata-status-error-text: color-mix(
+    in srgb,
+    var(--danger) 40%,
+    var(--text-primary)
+  );
+  --metadata-spinner-track: color-mix(
+    in srgb,
+    var(--text-primary) 25%,
+    transparent
+  );
+  --metadata-spinner-head: var(--accent);
+  --metadata-shadow: var(--shadow-xl);
+
+  /* === Metadata tags panel === */
+  --metadata-panel-bg: var(--bg-secondary);
+  --metadata-panel-border: var(--border-strong);
+  --metadata-panel-head-border: var(--border);
+  --metadata-panel-title: var(--text-primary);
+  --metadata-panel-close: var(--text-secondary);
+  --metadata-tag-row-border: var(--border-subtle);
+  --metadata-tag-row-text: var(--text-secondary);
+  --metadata-tag-name: var(--accent);
+  --metadata-tag-copy-border: var(--border);
+  --metadata-tag-copy-text: var(--text-muted);
+  --metadata-tag-copy-hover-bg: var(--hover-bg);
+  --metadata-tag-copy-hover-text: var(--text-primary);
+  --metadata-tags-shadow: var(--shadow-xl);
+
+  /* === Layout menu === */
+  --layout-bg: var(--bg-secondary);
+  --layout-border: var(--border-strong);
+  --layout-item-text: var(--text-secondary);
+  --layout-item-hover-bg: var(--accent-tint);
+  --layout-item-hover-text: var(--text-primary);
+  --layout-group-title: var(--text-muted);
+  --layout-group-sep: var(--border);
+  --layout-shadow: var(--shadow-lg);
+
+  /* === Layout tooltip === */
+  --layout-tip-bg: var(--bg-secondary);
+  --layout-tip-border: var(--border-strong);
+  --layout-tip-title: var(--accent);
+  --layout-tip-hint: var(--text-muted);
+  --layout-tip-shadow: var(--shadow-md);
+
+  /* === Toast === */
+  --toast-bg: var(--bg-secondary);
+  --toast-border: var(--border-strong);
+  --toast-text: var(--text-secondary);
+  --toast-shadow: var(--shadow-lg);
+
+  /* === Modal === */
+  --modal-overlay: var(--overlay);
+  --modal-bg: var(--bg-secondary);
+  --modal-border: var(--border-strong);
+  --modal-title: var(--text-primary);
+  --modal-desc: var(--text-secondary);
+  --modal-input-bg: var(--bg-sunken);
+  --modal-input-border: var(--border);
+  --modal-input-text: var(--text-primary);
+  --modal-input-focus-border: var(--accent-border);
+  --modal-input-focus-bg: var(--accent-tint-soft);
+  --modal-textarea-bg: var(--bg-sunken);
+  --modal-textarea-text: var(--text-secondary);
+  --modal-shadow: var(--shadow-xl);
+
+  /* === Buttons === */
+  --btn-bg: var(--bg-tertiary);
+  --btn-border: var(--border-strong);
+  --btn-text: var(--text-primary);
+  --btn-hover-bg: var(--bg-tertiary);
+  --btn-hover-border: var(--border-strong);
+  --btn-primary-bg: var(--accent-tint);
+  --btn-primary-border: var(--accent-border);
+  --btn-primary-text: var(--accent);
+
+  /* === Kbd === */
+  --kbd-bg: var(--bg-tertiary);
+  --kbd-border: var(--border);
+  --kbd-text: var(--text-secondary);
+
+  /* === Tooltip === */
+  --tooltip-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(0, 0, 0, 0.15);
+
+  /* === Settings === */
+  --settings-overlay: var(--overlay-strong);
+  --settings-bg: var(--bg-secondary);
+  --settings-border: var(--border-strong);
+  --settings-nav-bg: var(--bg-primary);
+  --settings-nav-border: var(--border);
+  --settings-title: var(--text-muted);
+  --settings-item-text: var(--text-secondary);
+  --settings-item-hover-bg: var(--hover-bg);
+  --settings-item-hover-text: var(--text-primary);
+  --settings-item-active-bg: var(--accent-tint);
+  --settings-item-active-text: var(--accent);
+  --settings-heading: var(--text-muted);
+  --settings-subheading: var(--text-primary);
+  --settings-desc: var(--text-secondary);
+  --settings-row-border: var(--border);
+
+  --settings-select-bg: var(--bg-sunken);
+  --settings-select-border: var(--border);
+  --settings-select-text: var(--text-primary);
+  --settings-select-hover-border: var(--border-strong);
+  --settings-select-focus-border: var(--accent-border);
+  --settings-select-focus-bg: var(--accent-tint-soft);
+  --settings-select-option-bg: var(--bg-secondary);
+  --settings-select-option-text: var(--text-primary);
+
+  --settings-slider-track: var(--border);
+  --settings-slider-thumb: var(--accent);
+  --settings-slider-thumb-border: var(--bg-secondary);
+  --settings-slider-thumb-glow: var(--accent-glow);
+
+  --settings-toggle-bg: var(--bg-tertiary);
+  --settings-toggle-border: var(--border);
+  --settings-toggle-thumb: var(--text-muted);
+  --settings-toggle-checked-bg: var(--accent-tint-strong);
+  --settings-toggle-checked-border: var(--accent-border);
+  --settings-toggle-checked-thumb: var(--accent);
+
+  --settings-hotkey-row-hover: var(--hover-bg);
+  --settings-kbd-bg: var(--bg-tertiary);
+  --settings-kbd-border: var(--border);
+  --settings-kbd-text: var(--text-secondary);
+
+  --settings-info-card-bg: var(--accent-tint-soft);
+  --settings-info-card-border: var(--accent-border);
+  --settings-info-icon-bg: var(--accent-tint);
+  --settings-info-icon-text: var(--accent);
+  --settings-info-title: var(--text-primary);
+  --settings-info-text: var(--text-secondary);
+
+  --settings-about-card-bg: var(--bg-tertiary);
+  --settings-about-card-border: var(--border);
+  --settings-about-label: var(--text-muted);
+  --settings-about-value: var(--text-primary);
+  --settings-about-value-mono: var(--text-secondary);
+
+  --settings-link-bg: var(--accent-tint-soft);
+  --settings-link-border: var(--accent-border);
+  --settings-link-text: var(--accent);
+  --settings-link-hover-bg: var(--accent-tint);
+
+  --settings-close-text: var(--text-muted);
+  --settings-close-hover-bg: var(--hover-bg);
+  --settings-close-hover-text: var(--text-primary);
+  --settings-shadow: var(--shadow-xl);
+
+  /* === Viewer (просмотр файлов) === */
+  --viewer-overlay: var(--overlay-strong);
+  --viewer-bg: var(--bg-secondary);
+  --viewer-border: var(--border-strong);
+  --viewer-head-border: var(--border);
+  --viewer-title: var(--text-primary);
+  --viewer-btn-text: var(--text-secondary);
+  --viewer-btn-hover-bg: var(--hover-bg);
+  --viewer-btn-hover-text: var(--text-primary);
+  --viewer-body-bg: var(--bg-sunken);
+  --viewer-image-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+  --viewer-pdf-bg: #ffffff;
+  --viewer-text-bg: var(--bg-sunken);
+  --viewer-text: var(--text-secondary);
+  --viewer-placeholder-title: var(--text-primary);
+  --viewer-placeholder-subtitle: var(--text-muted);
+  --viewer-placeholder-hint: var(--text-muted);
+  --viewer-shadow: var(--shadow-xl);
+
+  /* === Crop === */
+  --crop-overlay: var(--overlay-strong);
+  --crop-bg: var(--bg-secondary);
+  --crop-border: var(--border-strong);
+  --crop-title: var(--text-primary);
+  --crop-stage-bg: var(--bg-sunken);
+  --crop-rect-border: var(--accent);
+  --crop-rect-bg: var(--accent-tint);
+  --crop-rect-mask: rgba(0, 0, 0, 0.55);
+  --crop-info: var(--text-muted);
+  --crop-shadow: var(--shadow-xl);
+
+  /* === Node context menu (ПКМ по узлу) === */
+  --nm-bg: var(--bg-secondary);
+  --nm-border: var(--border-strong);
+  --nm-text: var(--text-secondary);
+  --nm-text-hover: var(--text-primary);
+  --nm-hover: var(--hover-bg);
+  --nm-sep: var(--border);
+  --nm-danger: var(--danger);
+  --nm-danger-hover: color-mix(in srgb, var(--danger) 12%, transparent);
+  --nm-shadow: var(--shadow-xl);
+
+  /* === Attachment badge === */
+  --attach-badge-bg: var(--bg-tertiary);
+  --attach-badge-border: var(--accent);
+  --attach-badge-text: var(--accent);
+  --attach-badge-stripped-border: var(--warning);
+  --attach-badge-stripped-text: var(--warning);
+  --attach-badge-ring: var(--node-ring-shadow);
+
+  /* === Drag ghost === */
+  --drag-ghost-bg: var(--bg-tertiary);
+  --drag-ghost-shadow: var(--shadow-lg);
+}
+
+/* ============================================================
+   7. LEGACY — обратная совместимость со старыми именами
+   Постепенно удалять после перехода компонентов на новые токены.
+   ============================================================ */
+:root {
+  --bg: var(--bg-primary);
+  --bg-2: var(--bg-secondary);
+  --surface: var(--bg-secondary);
+  --surface-2: var(--bg-tertiary);
+  --surface-3: var(--bg-tertiary);
+  --border-2: var(--border);
+  --border-3: var(--border-strong);
+  --text: var(--text-primary);
+  --text-2: var(--text-secondary);
+  --text-3: var(--text-muted);
+  --text-4: var(--text-muted);
+  --accent-2: var(--accent-hover);
+  --green: var(--success);
+  --amber: var(--warning);
+  --red: var(--danger);
+  --shadow-soft: var(--shadow-sm);
+  --shadow-strong: var(--shadow-lg);
+}

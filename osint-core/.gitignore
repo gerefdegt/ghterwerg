@@ -1,0 +1,7 @@
+text/target
+/crates/*/target
+node_modules
+*.log
+build.log
+clippy.log
+run.log

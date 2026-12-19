@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="ru" data-theme="dark" data-accent="blue">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OSINT Graph Studio</title>
+    <script>
+      (() => {
+        try {
+          const themeMap = {
+            darker: "dark",
+            dark: "dark",
+            light: "light",
+            white: "white",
+            violet: "violet",
+            graphite: "graphite",
+            navy: "navy",
+          };
+          const accentMap = {
+            "#6b8cff": "blue",
+            "#34d399": "green",
+            "#f5b545": "orange",
+            "#f47272": "red",
+            "#a78bfa": "violet",
+            blue: "blue",
+            violet: "violet",
+            green: "green",
+            orange: "orange",
+            red: "red",
+          };
+          const raw = JSON.parse(
+            localStorage.getItem("osint-settings-v1") || "{}",
+          );
+          const safeTheme = themeMap[String(raw.theme || "dark")] || "dark";
+          const safeAccent =
+            accentMap[String(raw.accent || "#6b8cff")] || "blue";
+          document.documentElement.setAttribute("data-theme", safeTheme);
+          document.documentElement.setAttribute("data-accent", safeAccent);
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/layout.css" />
+    <link rel="stylesheet" href="./styles/menubar.css" />
+    <link rel="stylesheet" href="./styles/tabs.css" />
+    <link rel="stylesheet" href="./styles/sidebar.css" />
+    <link rel="stylesheet" href="./styles/graph.css" />
+    <link rel="stylesheet" href="./styles/panels.css" />
+    <link rel="stylesheet" href="./styles/floating.css" />
+    <link rel="stylesheet" href="./styles/attachments.css" />
+  </head>
+  <body>
+    <header class="menubar" id="menubar">
+      <div class="mb-left">
+        <button class="mb-item" data-menu="file">
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M4 2.5h5.2L12 6.3V12.5A1.5 1.5 0 0 1 10.5 14h-6A1.5 1.5 0 0 1 3 12.5v-8A1.5 1.5 0 0 1 4.5 3H4z" />
+            <path d="M9 2.5V6h3" />
+          </svg>
+          <span class="mb-label" data-i18n="menu.file">Файл</span>
+        </button>
+        <button class="mb-item" data-menu="view">
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="5" height="5" rx="1" />
+            <rect x="9" y="2.5" width="4.5" height="3.5" rx="1" />
+            <rect x="2.5" y="9" width="4.5" height="4.5" rx="1" />
+            <rect x="9" y="8.5" width="4.5" height="5" rx="1" />
+          </svg>
+          <span class="mb-label" data-i18n="menu.view">Вид</span>
+        </button>
+        <button class="mb-item" data-menu="help">
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <circle cx="8" cy="8" r="5.5" />
+            <path d="M6.8 6.5a1.6 1.6 0 1 1 2.6 1.2c-.7.5-1.1.8-1.1 1.6" />
+            <circle cx="8" cy="11.2" r="0.7" fill="currentColor" stroke="none" />
+          </svg>
+          <span class="mb-label" data-i18n="menu.help">Справка</span>
+        </button>
+      </div>
+      <div class="mb-center" data-tauri-drag-region></div>
+      <div class="mb-right">
+        <button class="mb-win" id="winMin" data-i18n-title="win.min">
+          <svg viewBox="0 0 12 12"><line x1="2" y1="6" x2="10" y2="6" /></svg>
+        </button>
+        <button class="mb-win" id="winMax" data-i18n-title="win.max">
+          <svg viewBox="0 0 12 12">
+            <rect x="2.5" y="2.5" width="7" height="7" />
+          </svg>
+        </button>
+        <button
+          class="mb-win mb-close"
+          id="winClose"
+          data-i18n-title="win.close"
+        >
+          <svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="dropdown" id="ddFile">
+      <button class="dd-item" data-action="create">
+        <span data-i18n="file.create">Создать холст</span
+        ><span class="dd-kbd">Ctrl+T</span>
+      </button>
+      <button class="dd-item" data-action="open">
+        <span data-i18n="file.open">Открыть…</span
+        ><span class="dd-kbd">Ctrl+O</span>
+      </button>
+      <div class="dd-sep"></div>
+      <button class="dd-item" data-action="save">
+        <span data-i18n="file.save">Сохранить</span
+        ><span class="dd-kbd">Ctrl+S</span>
+      </button>
+      <button class="dd-item" data-action="save-as">
+        <span data-i18n="file.saveAs">Сохранить как…</span
+        ><span class="dd-kbd">Ctrl+Shift+S</span>
+      </button>
+      <div class="dd-sep"></div>
+      <button class="dd-item" data-action="close-tab">
+        <span data-i18n="file.closeTab">Закрыть холст</span
+        ><span class="dd-kbd">Ctrl+W</span>
+      </button>
+      <button class="dd-item" data-action="quit">
+        <span data-i18n="file.quit">Выход</span
+        ><span class="dd-kbd">Alt+F4</span>
+      </button>
+    </div>
+    <div class="dropdown" id="ddEdit">
+      <button class="dd-item" data-action="clear">
+        <span data-i18n="edit.clear">Очистить холст</span>
+      </button>
+      <button class="dd-item" data-action="delete-node">
+        <span data-i18n="edit.deleteNode">Удалить выбранный узел</span
+        ><span class="dd-kbd">Del</span>
+      </button>
+    </div>
+    <div class="dropdown" id="ddView">
+      <button class="dd-item" data-action="fit">
+        <span data-i18n="view.fit">Показать всё</span
+        ><span class="dd-kbd">F</span>
+      </button>
+      <div class="dd-sep"></div>
+      <button class="dd-item" data-action="zoom-in">
+        <span data-i18n="view.zoomIn">Приблизить</span
+        ><span class="dd-kbd">Ctrl++</span>
+      </button>
+      <button class="dd-item" data-action="zoom-out">
+        <span data-i18n="view.zoomOut">Отдалить</span
+        ><span class="dd-kbd">Ctrl+−</span>
+      </button>
+      <button class="dd-item" data-action="zoom-reset">
+        <span data-i18n="view.zoomReset">Масштаб 100%</span
+        ><span class="dd-kbd">Ctrl+0</span>
+      </button>
+    </div>
+    <div class="dropdown" id="ddHelp">
+      <button class="dd-item" data-action="help">
+        <span data-i18n="help.Settings">Настройки</span>
+      </button>
+    </div>
+
+    <div class="main">
+      <aside class="sidebar" id="sidebar">
+        <div class="sb-head">
+          <h2 data-i18n="sidebar.entities">Сущности</h2>
+          <div class="sb-actions">
+            <span class="sb-count" id="entCount">0</span>
+          </div>
+        </div>
+        <div class="sb-search">
+          <input
+            id="searchInput"
+            type="text"
+            data-i18n-placeholder="sidebar.search"
+            placeholder="Поиск…"
+            spellcheck="false"
+            autocomplete="off"
+          />
+        </div>
+        <div class="palette" id="palette"></div>
+      </aside>
+
+      <div class="resizer" id="resizer"></div>
+
+      <div class="canvas-col">
+        <div class="tabs-bar" id="tabsBar">
+          <div class="tabs-list" id="tabsList"></div>
+        </div>
+
+        <div class="canvas" id="canvas">
+          <div class="grid" id="grid"></div>
+          <div class="grid-dots" id="gridDots"></div>
+          <div class="canvas-fade"></div>
+
+          <div class="world" id="world">
+            <svg class="edges-svg" id="edgesSvg">
+              <defs>
+                <marker
+                  id="arrow-default"
+                  viewBox="0 0 10 10"
+                  refX="8.5"
+                  refY="5"
+                  markerWidth="7"
+                  markerHeight="7"
+                  orient="auto-start-reverse"
+                >
+                  <path
+                    d="M1.2 1 L9 5 L1.2 9 Z"
+                    class="arrow-fill"
+                    fill="currentColor"
+                    stroke="currentColor"
+                    stroke-width="1"
+                    stroke-linejoin="round"
+                  />
+                </marker>
+                <marker
+                  id="arrow-green"
+                  viewBox="0 0 10 10"
+                  refX="8.5"
+                  refY="5"
+                  markerWidth="7.5"
+                  markerHeight="7.5"
+                  orient="auto-start-reverse"
+                >
+                  <path
+                    d="M1.2 1 L9 5 L1.2 9 Z"
+                    class="arrow-fill"
+                    fill="currentColor"
+                    stroke="currentColor"
+                    stroke-width="1"
+                    stroke-linejoin="round"
+                  />
+                </marker>
+                <marker
+                  id="arrow-amber"
+                  viewBox="0 0 10 10"
+                  refX="8.5"
+                  refY="5"
+                  markerWidth="7.5"
+                  markerHeight="7.5"
+                  orient="auto-start-reverse"
+                >
+                  <path
+                    d="M1.2 1 L9 5 L1.2 9 Z"
+                    class="arrow-fill"
+                    fill="currentColor"
+                    stroke="currentColor"
+                    stroke-width="1"
+                    stroke-linejoin="round"
+                  />
+                </marker>
+                <marker
+                  id="arrow-metadata"
+                  viewBox="0 0 10 10"
+                  refX="8.5"
+                  refY="5"
+                  markerWidth="8"
+                  markerHeight="8"
+                  orient="auto-start-reverse"
+                >
+                  <path
+                    d="M1.2 1 L9 5 L1.2 9 Z"
+                    class="arrow-fill"
+                    fill="currentColor"
+                    stroke="currentColor"
+                    stroke-width="1"
+                    stroke-linejoin="round"
+                  />
+                </marker>
+              </defs>
+              <g id="edgeLayer" transform="translate(50000,50000)"></g>
+            </svg>
+            <div class="nodes-layer" id="nodesLayer"></div>
+          </div>
+
+          <div class="empty" id="emptyHint">
+            <div class="empty-mark">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="5" r="2.1" />
+                <circle cx="5" cy="18" r="2.1" />
+                <circle cx="19" cy="18" r="2.1" />
+                <path d="M10.5 6.8 6.4 15.7M13.5 6.8l4.1 8.9M7.2 18h9.6" />
+              </svg>
+            </div>
+            <h3 data-i18n="empty.title">Холст пуст</h3>
+            <p>
+              <span data-i18n="empty.hint1"
+                >Откройте меню и перетащите сущность,</span
+              ><br /><span data-i18n="empty.hint2"
+                >чтобы начать построение графа</span
+              >
+            </p>
+          </div>
+
+          <div class="status" id="status">
+            <div class="stat">
+              <span class="sd sd-nodes"></span
+              ><span data-i18n="status.nodes">Узлов:</span>
+              <b id="cntNodes">0</b>
+            </div>
+            <div class="stat">
+              <span class="sd sd-edges"></span
+              ><span data-i18n="status.edges">Связей:</span>
+              <b id="cntEdges">0</b>
+            </div>
+            <div class="stat">
+              <span class="sd sd-confirmed"></span
+              ><span data-i18n="status.confirmed">Подтв.:</span>
+              <b id="cntConfirmed">0</b>
+            </div>
+            <div class="stat">
+              <span class="sd sd-question"></span
+              ><span data-i18n="status.question">Вопрос:</span>
+              <b id="cntQuestion">0</b>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Панель инструментов: кнопки задаются статически, app.js только подключает обработчики. -->
+    <div class="floating-tools" id="floatingTools">
+      <button class="ft-btn" id="btnZoomOut" data-i18n-title="tool.zoomOut">
+        <svg viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="6.5" />
+          <path d="M20 20l-3.5-3.5M8.5 11h5" />
+        </svg>
+      </button>
+      <button
+        class="ft-btn ft-pct"
+        id="btnZoomReset"
+        data-i18n-title="tool.zoomReset"
+      >
+        100%
+      </button>
+      <button class="ft-btn" id="btnZoomIn" data-i18n-title="tool.zoomIn">
+        <svg viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="6.5" />
+          <path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5" />
+        </svg>
+      </button>
+      <div class="ft-sep"></div>
+      <button class="ft-btn" id="btnFit" data-i18n-title="tool.fit">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15"
+          />
+        </svg>
+      </button>
+      <button class="ft-btn" id="btnLayout" data-i18n-title="tool.layout">
+        <svg viewBox="0 0 24 24">
+          <circle cx="6" cy="6" r="2.5" />
+          <circle cx="18" cy="6" r="2.5" />
+          <circle cx="12" cy="18" r="2.5" />
+          <path d="M6 8.5v3a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-3" />
+          <path d="M12 13.5v2" />
+        </svg>
+      </button>
+      <button class="ft-btn" id="btnExport" data-i18n-title="tool.export">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M12 3v12M7.5 10.5 12 15l4.5-4.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"
+          />
+        </svg>
+      </button>
+      <div class="ft-sep"></div>
+      <button class="ft-btn" id="btnSave" data-i18n-title="tool.save">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"
+          />
+          <path d="M17 21v-8H7v8M7 3v5h8" />
+        </svg>
+      </button>
+      <button class="ft-btn" id="btnOpen" data-i18n-title="tool.open">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+          />
+        </svg>
+      </button>
+      <div class="ft-sep"></div>
+      <button
+        class="ft-btn ft-danger"
+        id="btnClear"
+        data-i18n-title="tool.clear"
+      >
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M4 7h16M9.5 7V5.2A1.2 1.2 0 0 1 10.7 4h2.6a1.2 1.2 0 0 1 1.2 1.2V7M6.5 7l.9 12.4A1.6 1.6 0 0 0 9 21h6a1.6 1.6 0 0 0 1.6-1.6L17.5 7"
+          />
+        </svg>
+      </button>
+    </div>
+
+    <div class="databar" id="databar">
+      <div class="db-type" id="dbType"></div>
+      <input
+        id="dbInput"
+        type="text"
+        data-i18n-placeholder="databar.placeholder"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="Введите данные"
+      />
+      <span class="db-hint">ENTER ↵</span>
+      <button class="db-close" id="dbClose" data-i18n-title="common.close">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+    </div>
+
+    <div class="ctx-menu" id="ctxMenu">
+      <div class="ctx-title" data-i18n="ctx.title">Состояние связи</div>
+      <button class="ctx-item" data-action="confirm">
+        <span class="dot g"></span
+        ><span class="lbl" data-i18n="ctx.confirm">Подтверждено</span
+        ><span class="kbd">1</span>
+      </button>
+      <button class="ctx-item" data-action="question">
+        <span class="dot a"></span
+        ><span class="lbl" data-i18n="ctx.question">Под вопросом</span
+        ><span class="kbd">2</span>
+      </button>
+      <button class="ctx-item" data-action="default">
+        <span class="dot d"></span
+        ><span class="lbl" data-i18n="ctx.default">Без статуса</span
+        ><span class="kbd">0</span>
+      </button>
+      <div class="ctx-sep"></div>
+      <button class="ctx-item" data-action="label">
+        <span class="dot d" style="background: #8ba4ff"></span
+        ><span class="lbl" id="ctxLabelText" data-i18n="ctx.label"
+          >Добавить метку</span
+        ><span class="kbd">L</span>
+      </button>
+      <button class="ctx-item" data-action="reverse">
+        <span class="dot d" style="background: #8ba4ff"></span
+        ><span class="lbl" data-i18n="ctx.reverse">Развернуть</span
+        ><span class="kbd">R</span>
+      </button>
+      <div class="ctx-sep"></div>
+      <button class="ctx-item" data-action="delete">
+        <span class="dot r"></span
+        ><span class="lbl" data-i18n="ctx.delete">Удалить связь</span
+        ><span class="kbd">⌫</span>
+      </button>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <div
+      class="metadata-status"
+      id="metadataStatus"
+      data-state="done"
+      role="status"
+      aria-live="polite"
+    >
+      <span class="metadata-spinner" aria-hidden="true"></span>
+      <span class="metadata-status-text"></span>
+    </div>
+
+    <div class="modal-bg" id="modalBg">
+      <div class="modal" id="modal"></div>
+    </div>
+
+    <div class="tooltip" id="tooltip"></div>
+
+    <!-- Просмотрщик файлов -->
+    <div class="viewer-bg" id="viewerBg">
+      <div class="viewer">
+        <div class="viewer-head">
+          <div class="viewer-title" id="viewerTitle"></div>
+          <div class="viewer-actions">
+            <button
+              class="viewer-btn"
+              id="viewerDownload"
+              data-i18n-title="viewer.saveAs"
+            >
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M12 3v12M7.5 10.5 12 15l4.5-4.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"
+                />
+              </svg>
+            </button>
+            <button
+              class="viewer-btn"
+              id="viewerClose"
+              data-i18n-title="common.close"
+            >
+              <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
+          </div>
+        </div>
+        <div class="viewer-body" id="viewerBody"></div>
+      </div>
+    </div>
+
+    <!-- Обрезка изображения -->
+    <div class="crop-bg" id="cropBg">
+      <div class="crop-modal">
+        <div class="crop-head">
+          <h2 data-i18n="crop.title">Обрезать изображение</h2>
+        </div>
+        <div class="crop-stage-wrap">
+          <div class="crop-stage" id="cropStage">
+            <img id="cropImg" class="crop-img" alt="" />
+            <div class="crop-rect" id="cropRect" hidden></div>
+          </div>
+        </div>
+        <div class="crop-info" id="cropInfo" data-i18n="crop.hint">
+          Потяните мышью, чтобы выбрать область
+        </div>
+        <div class="modal-actions">
+          <button class="btn" id="cropCancel" data-i18n="common.cancel">
+            Отмена
+          </button>
+          <button class="btn" id="cropReset" data-i18n="crop.reset">
+            Сбросить
+          </button>
+          <button class="btn primary" id="cropApply" data-i18n="common.apply">
+            Применить
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Меню узла (ПКМ) -->
+    <div class="node-menu" id="nodeMenu"></div>
+
+    <!-- Настройки -->
+    <div class="settings-bg" id="settingsBg">
+      <div class="settings-modal">
+        <aside class="settings-nav">
+          <div class="settings-title" data-i18n="settings.title">Настройки</div>
+          <button class="settings-nav-item active" data-tab="general">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="3" />
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"
+              />
+            </svg>
+            <span data-i18n="settings.general">Общее</span>
+          </button>
+          <button class="settings-nav-item" data-tab="style">
+            <svg viewBox="0 0 24 24">
+              <circle cx="13.5" cy="6.5" r="2.5" />
+              <circle cx="17.5" cy="14.5" r="2.5" />
+              <circle cx="8.5" cy="7.5" r="2.5" />
+              <circle cx="6.5" cy="15.5" r="2.5" />
+              <circle cx="13.5" cy="19.5" r="2.5" />
+            </svg>
+            <span data-i18n="settings.style">Стиль</span>
+          </button>
+          <button class="settings-nav-item" data-tab="hotkeys">
+            <svg viewBox="0 0 24 24">
+              <rect x="2" y="6" width="20" height="12" rx="2" />
+              <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8" />
+            </svg>
+            <span data-i18n="settings.hotkeys">Горячие клавиши</span>
+          </button>
+          <button class="settings-nav-item" data-tab="about">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 16v-5M12 8h.01" />
+            </svg>
+            <span data-i18n="settings.about">Информация</span>
+          </button>
+        </aside>
+        <div class="settings-content" id="settingsContent"></div>
+        <button
+          class="settings-close"
+          id="settingsClose"
+          data-i18n-title="common.close"
+        >
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>

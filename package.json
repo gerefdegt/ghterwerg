@@ -1,0 +1,16 @@
+{
+  "name": "osint-graph-studio",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "cargo run -p osint-app --manifest-path osint-core/Cargo.toml",
+    "build": "cargo build --release -p osint-app --manifest-path osint-core/Cargo.toml",
+    "bundle": "tauri build --manifest-path osint-core/crates/osint-app/Cargo.toml",
+    "test": "cargo test --workspace --manifest-path osint-core/Cargo.toml",
+    "test:ui": "npm --prefix osint-core run test:ui",
+    "clippy": "cargo clippy --workspace --all-targets --manifest-path osint-core/Cargo.toml -- -D warnings"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

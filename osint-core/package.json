@@ -1,0 +1,15 @@
+{
+  "name": "osint-graph-studio",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "cargo run -p osint-app",
+    "build": "cargo build --release -p osint-app",
+    "bundle": "cargo tauri build --manifest-path crates/osint-app/Cargo.toml",
+    "test": "cargo test --workspace",
+    "test:ui": "node --test ui/js/state.test.mjs ui/js/metadata-graph.test.mjs",
+    "clippy": "cargo clippy --workspace --all-targets -- -D warnings",
+    "check": "cargo check --workspace"
+  }
+}

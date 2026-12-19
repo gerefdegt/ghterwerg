@@ -1,0 +1,422 @@
+.grid {
+  position: absolute;
+  inset: -100px;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--graph-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--graph-grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.grid-dots {
+  position: absolute;
+  inset: -100px;
+  pointer-events: none;
+  background-image: radial-gradient(
+    var(--graph-grid-dots) 1px,
+    transparent 1px
+  );
+  background-size: 128px 128px;
+  opacity: 0.6;
+}
+.canvas-fade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 1200px 800px at 55% 45%,
+    transparent 35%,
+    var(--graph-fade) 100%
+  );
+}
+.world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  backface-visibility: hidden;
+}
+.edges-svg {
+  position: absolute;
+  left: -50000px;
+  top: -50000px;
+  width: 100000px;
+  height: 100000px;
+  overflow: visible;
+  pointer-events: none;
+  shape-rendering: geometricPrecision;
+  text-rendering: geometricPrecision;
+}
+.nodes-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.edge-group {
+  pointer-events: none;
+}
+.edge-group .edge-hit {
+  pointer-events: stroke;
+}
+.edge-group .edge-label-bg {
+  pointer-events: auto;
+  fill: var(--edge-label-bg);
+  stroke: var(--edge-label-stroke);
+}
+.edge {
+  fill: none;
+  stroke-linecap: round;
+  stroke: var(--edge-default);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  transition: stroke 0.2s ease;
+}
+.edge-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 16;
+  cursor: pointer;
+}
+.edge-group[data-state="confirmed"] .edge {
+  stroke: var(--edge-confirmed);
+  stroke-width: 1.7;
+  marker-end: url(#arrow-green);
+}
+.edge-group[data-state="question"] .edge {
+  stroke: var(--edge-questioned);
+  stroke-width: 1.7;
+  stroke-dasharray: 6 5;
+  marker-end: url(#arrow-amber);
+}
+.edge-group[data-state="default"] .edge {
+  marker-end: url(#arrow-default);
+}
+.edge-group.hover .edge {
+  stroke-width: 2.4;
+}
+.edge-group.hover[data-state="default"] .edge {
+  stroke: var(--edge-default-hover);
+}
+.edge-group.hover[data-state="confirmed"] .edge {
+  stroke: var(--edge-confirmed);
+}
+.edge-group.hover[data-state="question"] .edge {
+  stroke: var(--edge-questioned);
+}
+
+.edge-temp {
+  fill: none;
+  stroke: var(--edge-temp);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 5;
+  marker-end: url(#arrow-default);
+  vector-effect: non-scaling-stroke;
+  animation: march 1s linear infinite;
+}
+@keyframes march {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+.edge-label {
+  font-size: 11px;
+  font-weight: 500;
+  font-family: "Inter", sans-serif;
+  fill: var(--edge-label-text);
+  stroke: var(--edge-label-stroke);
+  stroke-width: 3.5;
+  paint-order: stroke;
+  pointer-events: none;
+  letter-spacing: 0.1px;
+  dominant-baseline: middle;
+  text-anchor: middle;
+}
+
+.node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  backface-visibility: hidden;
+}
+.node.dragging {
+  cursor: grabbing;
+  z-index: 10;
+}
+.node-ring {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: rgb(var(--c));
+  background: var(--node-bg);
+  border: 1.5px solid rgba(var(--c), 0.65);
+  box-shadow:
+    var(--node-ring-shadow),
+    0 0 0 4px rgba(var(--c), 0.14),
+    var(--shadow-node);
+  transition:
+    transform 0.18s var(--ease),
+    box-shadow 0.22s var(--ease),
+    border-color 0.22s;
+}
+.node:hover .node-ring {
+  border-color: rgba(var(--c), 0.9);
+  box-shadow:
+    var(--node-ring-shadow),
+    0 0 0 4px rgba(var(--c), 0.32),
+    var(--shadow-node-hover);
+}
+.node.selected .node-ring {
+  border-color: rgb(var(--c));
+  box-shadow:
+    var(--node-ring-shadow),
+    0 0 0 5px rgba(var(--c), 0.5),
+    var(--shadow-node-selected);
+}
+.node-ring svg {
+  width: 28px;
+  height: 28px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  shape-rendering: geometricPrecision;
+  pointer-events: none;
+}
+.node.empty .node-ring {
+  border-style: dashed;
+  border-color: rgba(var(--c), 0.55);
+  animation: emptyPulse 2.6s ease-in-out infinite;
+}
+@keyframes emptyPulse {
+  0%,
+  100% {
+    border-color: rgba(var(--c), 0.4);
+  }
+  50% {
+    border-color: rgba(var(--c), 0.95);
+  }
+}
+
+.node-tag {
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.05px;
+  line-height: 1.35;
+  color: var(--node-label-text);
+  padding: 5px 11px;
+  border-radius: 8px;
+  background: var(--node-label-bg);
+  border: 1px solid var(--node-label-border);
+  width: max-content;
+  max-width: 240px;
+  min-width: 60px;
+  text-align: center;
+  overflow-wrap: break-word;
+  word-break: normal;
+  white-space: normal;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+}
+.node.selected .node-tag {
+  border-color: rgba(var(--c), 0.35);
+}
+.node-tag.ph {
+  color: var(--node-label-placeholder);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 12px;
+}
+.user-tag-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px;
+  max-width: 240px;
+  margin-top: -5px;
+}
+.user-tag-badge {
+  max-width: 110px;
+  padding: 1px 5px;
+  border: 1px solid var(--user-tag-border);
+  border-radius: 7px;
+  background: var(--user-tag-bg);
+  color: var(--user-tag-text);
+  font-size: 9px;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.user-tag-more {
+  color: var(--text-2);
+  background: var(--hover-bg);
+  border-color: var(--border);
+}
+
+.edge-group.metadata-location-edge .edge {
+  stroke: var(--metadata-edge);
+  stroke-width: 2.5;
+  marker-end: url(#arrow-metadata);
+}
+.node.metadata-location .node-ring {
+  width: 44px;
+  height: 44px;
+  box-sizing: border-box;
+  background: var(--metadata-location-bg);
+  border: 2px solid var(--metadata-location-border);
+  color: var(--metadata-location-text);
+}
+.node.metadata-location .node-ring svg {
+  width: 20px;
+  height: 20px;
+}
+.node.metadata-location .node-tag {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 10px);
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 8px;
+  text-align: center;
+  white-space: pre-line;
+  min-width: 0;
+  width: max-content;
+  max-width: min(280px, calc(100vw - 40px));
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  font-size: 12px;
+  background: var(--metadata-label-bg);
+  border-radius: 6px;
+  color: var(--metadata-label-text);
+}
+.metadata-map-button {
+  position: absolute;
+  left: 30px;
+  top: 28px;
+  z-index: 2;
+  width: 19px;
+  height: 19px;
+  padding: 2px;
+  border: 1px solid var(--metadata-map-btn-border);
+  border-radius: 50%;
+  background: var(--metadata-map-btn-bg);
+  color: var(--metadata-map-btn-text);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: var(--metadata-map-btn-shadow);
+}
+.metadata-map-button svg {
+  width: 13px;
+  height: 13px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  pointer-events: none;
+}
+
+.empty {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+  z-index: 5;
+  transition: opacity 0.3s ease;
+}
+.empty.hide {
+  opacity: 0;
+}
+.empty-mark {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 22px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  color: var(--empty-mark-icon);
+  border: 1px dashed var(--empty-mark-border);
+  background: var(--empty-mark-bg);
+}
+.empty-mark svg {
+  width: 30px;
+  height: 30px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.empty h3 {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--empty-text);
+  letter-spacing: 0.1px;
+}
+.empty p {
+  font-size: 12.5px;
+  color: var(--empty-subtitle);
+  margin-top: 8px;
+  line-height: 1.7;
+}
+
+/* Улучшенный вид бейджа связей */
+.node-badge {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.3px;
+}
+
+/* Плавное появление при focus-режиме */
+.node {
+  transition:
+    opacity 0.18s var(--ease),
+    filter 0.18s var(--ease);
+}
+.node.focus-dim {
+  pointer-events: none;
+}
+
+/* Подсветка при поиске */
+@keyframes searchPulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 3px var(--search-highlight),
+      0 0 20px var(--search-glow);
+  }
+  50% {
+    box-shadow:
+      0 0 0 3px var(--search-highlight),
+      0 0 28px var(--search-glow);
+  }
+}
+.node.search-hit .node-ring {
+  animation: searchPulse 1.2s ease-in-out infinite;
+}
+
+#arrow-default .arrow-fill {
+  color: var(--edge-default);
+}
+#arrow-green .arrow-fill {
+  color: var(--edge-confirmed);
+}
+#arrow-amber .arrow-fill {
+  color: var(--edge-questioned);
+}
+#arrow-metadata .arrow-fill {
+  color: var(--metadata-edge);
+}

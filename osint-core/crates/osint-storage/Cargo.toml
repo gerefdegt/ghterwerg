@@ -1,0 +1,21 @@
+[package]
+name = "osint-storage"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+chrono = { workspace = true }
+aes-gcm = "0.10"
+rand = "0.8"
+zeroize = "1.8"
+thiserror = { workspace = true }
+base64 = "0.22"
+sha2 = "0.10"
+hex = "0.4"
+uuid = { workspace = true }
+
+[dev-dependencies]
+tempfile = "3"
+

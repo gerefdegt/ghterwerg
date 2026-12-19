@@ -1,0 +1,105 @@
+.tabs-bar{
+  display:flex;
+  align-items:flex-end;
+  height:36px;
+  flex:none;
+  background:var(--tabsbar-bg);
+  border-bottom:1px solid var(--tabsbar-border);
+  overflow:hidden;
+  padding:6px 8px 0;
+  gap:2px;
+}
+
+.tabs-list{
+  display:flex;
+  align-items:flex-end;
+  flex:none;
+  max-width:100%;
+  overflow-x:auto;
+  overflow-y:hidden;
+  scrollbar-width:none;
+  gap:2px;
+  position:relative;
+}
+.tabs-list::-webkit-scrollbar{display:none}
+
+.tab{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:0 8px 0 12px;
+  height:30px;
+  max-width:240px;
+  background:transparent;
+  border:none;
+  border-radius:8px 8px 0 0;
+  color:var(--tab-text);
+  font-size:12.5px;
+  cursor:pointer;
+  position:relative;
+  flex:0 0 auto;
+  transition:background .15s, color .15s;
+  user-select:none;
+}
+
+.tab:hover{
+  background:var(--tab-bg-hover);
+  color:var(--tab-text-hover);
+}
+
+.tab.active{
+  background:var(--tab-bg-active);
+  color:var(--tab-text-active);
+  box-shadow:0 0 0 1px var(--tab-border-active) inset;
+}
+
+.tab-icon{
+  width:12px;height:12px;flex:none;
+  color:var(--tab-icon);
+  transition:color .15s;
+}
+.tab.active .tab-icon{color:var(--tab-icon-active)}
+.tab-icon svg{
+  width:12px;height:12px;
+  stroke:currentColor;fill:none;
+  stroke-width:1.7;
+  pointer-events:none;
+}
+
+.tab-name{
+  flex:0 1 auto;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-weight:500;
+}
+
+.tab-dirty{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--tab-dirty);flex:none;
+  box-shadow:0 0 6px var(--tab-dirty-glow);
+}
+
+.tab-close{
+  width:18px;height:18px;
+  border:0;border-radius:4px;
+  background:transparent;
+  color:var(--tab-close-text);
+  display:none;
+  place-items:center;
+  flex:none;
+  transition:background .12s, color .12s;
+  margin-left:2px;
+}
+.tab:hover .tab-close,
+.tab.active .tab-close{display:grid}
+.tab-close:hover{
+  background:var(--tab-close-hover-bg);
+  color:var(--tab-close-hover-text);
+}
+.tab-close svg{
+  width:10px;height:10px;
+  stroke:currentColor;fill:none;
+  stroke-width:1.8;stroke-linecap:round;
+  pointer-events:none;
+}
